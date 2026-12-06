@@ -1,0 +1,648 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HD Studio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #fffaf8;
+    color: #654e4e;
+}
+
+header {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 12px #0001;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #b77c80;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: #76595a;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+nav a:hover {
+    color: #c18b90;
+}
+
+.hero {
+    min-height: 550px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+    color: white;
+    background:
+        linear-gradient(#38232377, #38232377),
+        url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=85")
+        center/cover;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 20px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.btn {
+    display: inline-block;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 27px;
+    background: #bd8589;
+    color: white;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #98666a;
+    transform: translateY(-2px);
+}
+
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-size: 36px;
+    color: #a96f75;
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    color: #927d7d;
+}
+
+.services-grid,
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.service-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #80545415;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+}
+
+.service-card img {
+    width: 100%;
+    height: 235px;
+    object-fit: cover;
+    display: block;
+}
+
+.service-info {
+    padding: 22px;
+    text-align: center;
+}
+
+.service-info h3 {
+    font-size: 24px;
+    color: #a96f75;
+    margin-bottom: 12px;
+}
+
+.service-info p {
+    line-height: 1.6;
+    margin-bottom: 18px;
+    color: #887575;
+}
+
+.packages {
+    background: #f9eeee;
+}
+
+.package-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 5px 18px #80545412;
+}
+
+.package-card h3 {
+    color: #a96f75;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.package-card p {
+    margin: 10px 0;
+}
+
+.price {
+    color: #a96f75;
+    font-weight: bold;
+    margin-top: 15px;
+    font-size: 19px;
+}
+
+.booking-box {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 32px;
+    border-radius: 17px;
+    box-shadow: 0 5px 25px #80545415;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #805f60;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e7cece;
+    border-radius: 9px;
+    background: #fffdfc;
+    font-size: 15px;
+    color: #59413f;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #d9a9ac;
+}
+
+.amount-box {
+    background: #fbf0f0;
+    padding: 17px;
+    border-radius: 10px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.amount-box strong {
+    color: #a96f75;
+}
+
+#successMessage {
+    display: none;
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 9px;
+    background: #eaf7ed;
+    color: #327445;
+    text-align: center;
+}
+
+footer {
+    background: #684f50;
+    color: white;
+    text-align: center;
+    padding: 28px;
+    line-height: 1.8;
+}
+
+@media(max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 6px;
+        font-size: 13px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">HD STUDIO</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#packages">Packages</a>
+        <a href="#booking">Booking</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <div>
+        <h1>Welcome to HD Studio</h1>
+        <p>
+            We capture today's moments and turn them
+            into beautiful memories that last forever.
+        </p>
+        <a href="#booking" class="btn">Book Your Session</a>
+    </div>
+</section>
+
+<!-- SERVICES: كل خدمة عندها بطاقة واحدة وصورة خاصة -->
+<section id="services">
+    <div class="section-title">
+        <h2>Our Services</h2>
+        <p>Every special moment deserves to be remembered.</p>
+    </div>
+
+    <div class="services-grid" id="servicesContainer"></div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages" id="packages">
+    <div class="section-title">
+        <h2>Our Packages</h2>
+        <p>Choose the package that suits your special day.</p>
+    </div>
+
+    <div class="packages-grid">
+
+        <div class="package-card">
+            <h3>Wedding</h3>
+            <p>Basic</p>
+            <p>Premium</p>
+            <p>Luxury</p>
+            <div class="price">25,000 - 60,000 DA</div>
+        </div>
+
+        <div class="package-card">
+            <h3>Engagement</h3>
+            <p>Classic</p>
+            <p>Premium</p>
+            <div class="price">15,000 - 25,000 DA</div>
+        </div>
+
+        <div class="package-card">
+            <h3>Portrait</h3>
+            <p>Classic</p>
+            <p>Premium</p>
+            <div class="price">5,000 - 10,000 DA</div>
+        </div>
+
+        <div class="package-card">
+            <h3>Baby</h3>
+            <p>Sweet Memories</p>
+            <p>Premium Baby</p>
+            <div class="price">7,000 - 12,000 DA</div>
+        </div>
+
+        <div class="package-card">
+            <h3>Beauty</h3>
+            <p>Professional</p>
+            <p>Premium</p>
+            <div class="price">6,000 - 12,000 DA</div>
+        </div>
+
+    </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+    <div class="section-title">
+        <h2>Book Your Session</h2>
+        <p>Fill in your information to reserve your moment.</p>
+    </div>
+
+    <div class="booking-box">
+        <form id="bookingForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="customerName">Full Name</label>
+                    <input id="customerName" type="text" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input id="email" type="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input id="phone" type="tel" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="service">Choose Service</label>
+                    <select id="service" required>
+                        <option value="">Select a service</option>
+                        <option value="Wedding">Wedding</option>
+                        <option value="Engagement">Engagement</option>
+                        <option value="Portrait">Portrait</option>
+                        <option value="Baby">Baby</option>
+                        <option value="Beauty">Beauty</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label for="package">Choose Package</label>
+                    <select id="package" required>
+                        <option value="">Choose a service first</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label for="date">Booking Date</label>
+                    <input id="date" type="date" required>
+                </div>
+
+            </div>
+
+            <div class="amount-box">
+                <div>Total Price: <strong id="totalText">0 DA</strong></div>
+                <div>Paid Amount: <strong id="paidText">0 DA</strong></div>
+                <div>Remaining: <strong id="remainingText">0 DA</strong></div>
+            </div>
+
+            <div class="form-group">
+                <label for="paid">Amount Paid (DA)</label>
+                <input id="paid" type="number" min="0" value="0" required>
+            </div>
+
+            <button type="submit" class="btn" style="width:100%">
+                Confirm Booking
+            </button>
+
+            <div id="successMessage">
+                Your booking has been saved successfully! Thank you for choosing HD Studio.
+            </div>
+
+        </form>
+    </div>
+</section>
+
+<footer>
+    <h3>HD Studio</h3>
+    <p>We capture moments. You keep memories.</p>
+    <p>© 2026 HD Studio. All rights reserved.</p>
+</footer>
+
+<script>
+
+// SERVICES: كل خدمة موجودة مرة واحدة فقط هنا
+const services = [
+    {
+        name: "Wedding",
+        description: "Beautiful photographs of your unforgettable wedding day.",
+        image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        name: "Engagement",
+        description: "Keep the memories of your beautiful engagement forever.",
+        image: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        name: "Portrait",
+        description: "Professional portraits that show your beauty and personality.",
+        image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        name: "Baby",
+        description: "Sweet and precious photographs of your little one.",
+        image: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        name: "Beauty",
+        description: "Elegant beauty sessions to celebrate your special look.",
+        image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=700&q=85"
+    }
+];
+
+// Create each service card once
+const servicesContainer = document.getElementById("servicesContainer");
+
+services.forEach(service => {
+    const card = document.createElement("div");
+    card.className = "service-card";
+
+    const img = document.createElement("img");
+    img.src = service.image;
+    img.alt = service.name + " photography";
+    img.loading = "lazy";
+
+    const info = document.createElement("div");
+    info.className = "service-info";
+
+    const heading = document.createElement("h3");
+    heading.textContent = service.name;
+
+    const description = document.createElement("p");
+    description.textContent = service.description;
+
+    const button = document.createElement("button");
+    button.className = "btn";
+    button.textContent = "Book Now";
+    button.addEventListener("click", () => chooseService(service.name));
+
+    info.append(heading, description, button);
+    card.append(img, info);
+    servicesContainer.appendChild(card);
+});
+
+// PACKAGES AND PRICES
+const packageOptions = {
+    Wedding: [
+        {name: "Basic", price: 25000},
+        {name: "Premium", price: 40000},
+        {name: "Luxury", price: 60000}
+    ],
+    Engagement: [
+        {name: "Classic", price: 15000},
+        {name: "Premium", price: 25000}
+    ],
+    Portrait: [
+        {name: "Classic", price: 5000},
+        {name: "Premium", price: 10000}
+    ],
+    Baby: [
+        {name: "Sweet Memories", price: 7000},
+        {name: "Premium Baby", price: 12000}
+    ],
+    Beauty: [
+        {name: "Professional", price: 6000},
+        {name: "Premium", price: 12000}
+    ]
+};
+
+const serviceSelect = document.getElementById("service");
+const packageSelect = document.getElementById("package");
+const paidInput = document.getElementById("paid");
+const dateInput = document.getElementById("date");
+
+let totalPrice = 0;
+
+function chooseService(service) {
+    serviceSelect.value = service;
+    updatePackages();
+
+    document.getElementById("booking").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function updatePackages() {
+    const service = serviceSelect.value;
+
+    packageSelect.innerHTML =
+        '<option value="">Select a package</option>';
+
+    if (packageOptions[service]) {
+        packageOptions[service].forEach(item => {
+            const option = document.createElement("option");
+            option.value = item.price;
+            option.textContent =
+                item.name + " - " +
+                item.price.toLocaleString("en-US") + " DA";
+
+            packageSelect.appendChild(option);
+        });
+    }
+
+    updateAmounts();
+}
+
+function updateAmounts() {
+    totalPrice = Number(packageSelect.value) || 0;
+
+    const paid = Number(paidInput.value) || 0;
+    const remaining = totalPrice - paid;
+
+    document.getElementById("totalText").textContent =
+        totalPrice.toLocaleString("en-US") + " DA";
+
+    document.getElementById("paidText").textContent =
+        paid.toLocaleString("en-US") + " DA";
+
+    document.getElementById("remainingText").textContent =
+        remaining.toLocaleString("en-US") + " DA";
+}
+
+serviceSelect.addEventListener("change", updatePackages);
+packageSelect.addEventListener("change", updateAmounts);
+paidInput.addEventListener("input", updateAmounts);
+
+// Minimum booking date = today
+const today = new Date();
+dateInput.min = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+// SAVE BOOKING
+document.getElementById("bookingForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const paid = Number(paidInput.value);
+
+    if (!serviceSelect.value || !packageSelect.value) {
+        alert("Please choose a service and a package.");
+        return;
+    }
+
+    if (paid < 0 || paid > totalPrice) {
+        alert("Paid amount cannot be greater than the total price.");
+        return;
+    }
+
+    const selectedPackage =
+        packageSelect.options[packageSelect.selectedIndex];
+
+    const booking = {
+        id: Date.now(),
+        name: document.getElementById("customerName").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        service: serviceSelect.value,
+        package: selectedPackage.textContent,
+        date: dateInput.value,
+        total: totalPrice,
+        paid: paid,
+        remaining: totalPrice - paid,
+        status: "Pending"
+    };
+
+    const bookings =
+        JSON.parse(localStorage.getItem("hdBookings")) || [];
+
+    bookings.push(booking);
+    localStorage.setItem("hdBookings", JSON.stringify(bookings));
+
+    document.getElementById("successMessage").style.display = "block";
+
+    this.reset();
+
+    packageSelect.innerHTML =
+        '<option value="">Choose a service first</option>';
+
+    updateAmounts();
+});
+
+</script>
+
+</body>
+</html>

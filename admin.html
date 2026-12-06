@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HD Studio - Admin Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #fff8f7;
+    color: #654e4e;
+}
+
+header {
+    background: white;
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px #0000000c;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #b77c80;
+    letter-spacing: 2px;
+}
+
+header a {
+    color: #a96f75;
+    text-decoration: none;
+    border: 1px solid #d9b1b3;
+    padding: 10px 18px;
+    border-radius: 25px;
+}
+
+header a:hover {
+    background: #bd8589;
+    color: white;
+}
+
+.container {
+    max-width: 1450px;
+    margin: auto;
+    padding: 40px 5%;
+}
+
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    color: #a96f75;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #927d7d;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px #80545410;
+    border-left: 4px solid #c28d91;
+}
+
+.stat-card p {
+    color: #927d7d;
+    margin-bottom: 13px;
+}
+
+.stat-card h2 {
+    color: #a96f75;
+    font-size: 27px;
+}
+
+.toolbar {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 18px #80545410;
+}
+
+.toolbar input,
+.toolbar select {
+    padding: 12px;
+    border: 1px solid #e7cece;
+    border-radius: 8px;
+    background: #fffdfc;
+    color: #654e4e;
+    font-size: 14px;
+}
+
+.toolbar input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.toolbar select {
+    min-width: 170px;
+}
+
+.section-heading {
+    margin-bottom: 18px;
+    color: #a96f75;
+    font-size: 24px;
+}
+
+.table-wrapper {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    overflow-x: auto;
+    box-shadow: 0 4px 18px #80545410;
+}
+
+table {
+    width: 100%;
+    min-width: 1200px;
+    border-collapse: collapse;
+}
+
+th {
+    background: #f9eeee;
+    color: #94666a;
+    padding: 15px 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #f1e5e5;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+tr:hover td {
+    background: #fffafa;
+}
+
+td input,
+td select {
+    padding: 8px;
+    border: 1px solid #e5cccc;
+    border-radius: 6px;
+    color: #654e4e;
+    background: white;
+}
+
+td input {
+    width: 100px;
+}
+
+td select {
+    min-width: 115px;
+}
+
+.status {
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.pending {
+    background: #fff0cf;
+    color: #9a701f;
+}
+
+.confirmed {
+    background: #e4f5e8;
+    color: #347d48;
+}
+
+.cancelled {
+    background: #fde5e5;
+    color: #a54242;
+}
+
+.small-btn {
+    border: none;
+    border-radius: 7px;
+    padding: 8px 11px;
+    background: #bd8589;
+    color: white;
+    cursor: pointer;
+    margin: 3px;
+}
+
+.small-btn:hover {
+    background: #98666a;
+}
+
+.delete-btn {
+    background: #b94f58;
+}
+
+.delete-btn:hover {
+    background: #923640;
+}
+
+.empty {
+    text-align: center;
+    padding: 45px;
+    color: #a98b8b;
+    font-size: 17px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #684f50;
+    color: white;
+    margin-top: 50px;
+}
+
+@media(max-width: 600px) {
+    .container {
+        padding: 25px 4%;
+    }
+
+    header {
+        padding: 18px 4%;
+    }
+
+    .welcome h1 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">HD STUDIO</div>
+    <a href="welcome.html">← Back to Website</a>
+</header>
+
+<main class="container">
+
+    <div class="welcome">
+        <h1>Welcome to Admin Dashboard ♡</h1>
+        <p>Manage your clients, bookings and payments in one place.</p>
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="stats">
+
+        <div class="stat-card">
+            <p>Total Bookings</p>
+            <h2 id="totalBookings">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Revenue</p>
+            <h2 id="totalRevenue">0 DA</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Amount Collected</p>
+            <h2 id="totalPaid">0 DA</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Remaining Payments</p>
+            <h2 id="totalRemaining">0 DA</h2>
+        </div>
+
+    </div>
+
+    <!-- SEARCH AND FILTER -->
+    <div class="toolbar">
+
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Search by customer name or phone..."
+        >
+
+        <select id="statusFilter">
+            <option value="All">All Bookings</option>
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Cancelled">Cancelled</option>
+        </select>
+
+    </div>
+
+    <h2 class="section-heading">Customer Bookings</h2>
+
+    <!-- BOOKINGS TABLE -->
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Service</th>
+                    <th>Package</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Paid</th>
+                    <th>Remaining</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="bookingsTable"></tbody>
+        </table>
+
+        <div class="empty" id="emptyMessage">
+            No bookings found yet.
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    <h3>HD Studio Admin</h3>
+    <p>Manage your studio with love ♡</p>
+    <p>© 2026 HD Studio</p>
+</footer>
+
+<script>
+
+// READ BOOKINGS FROM LOCAL STORAGE
+function getBookings() {
+    return JSON.parse(localStorage.getItem("hdBookings")) || [];
+}
+
+// SAVE BOOKINGS
+function saveBookings(bookings) {
+    localStorage.setItem("hdBookings", JSON.stringify(bookings));
+}
+
+// FORMAT PRICES
+function formatMoney(amount) {
+    return (Number(amount) || 0).toLocaleString("en-US") + " DA";
+}
+
+// CREATE TABLE CELL
+function createCell(text) {
+    const cell = document.createElement("td");
+    cell.textContent = text ?? "";
+    return cell;
+}
+
+// UPDATE DASHBOARD STATISTICS
+function updateStatistics(bookings) {
+
+    const total = bookings.reduce((sum, item) => {
+        return sum + (Number(item.total) || 0);
+    }, 0);
+
+    const paid = bookings.reduce((sum, item) => {
+        return sum + (Number(item.paid) || 0);
+    }, 0);
+
+    const remaining = bookings.reduce((sum, item) => {
+        return sum + (Number(item.remaining) || 0);
+    }, 0);
+
+    document.getElementById("totalBookings").textContent =
+        bookings.length;
+
+    document.getElementById("totalRevenue").textContent =
+        formatMoney(total);
+
+    document.getElementById("totalPaid").textContent =
+        formatMoney(paid);
+
+    document.getElementById("totalRemaining").textContent =
+        formatMoney(remaining);
+}
+
+// DISPLAY ALL BOOKINGS
+function displayBookings() {
+
+    const bookings = getBookings();
+
+    updateStatistics(bookings);
+
+    const search = document.getElementById("searchInput")
+        .value.trim().toLowerCase();
+
+    const selectedStatus =
+        document.getElementById("statusFilter").value;
+
+    const filteredBookings = bookings.filter(item => {
+
+        const name = String(item.name || "").toLowerCase();
+        const phone = String(item.phone || "").toLowerCase();
+
+        const matchesSearch =
+            name.includes(search) || phone.includes(search);
+
+        const status = item.status || "Pending";
+
+        const matchesStatus =
+            selectedStatus === "All" ||
+            status === selectedStatus;
+
+        return matchesSearch && matchesStatus;
+    });
+
+    const table = document.getElementById("bookingsTable");
+    const emptyMessage = document.getElementById("emptyMessage");
+
+    table.innerHTML = "";
+
+    emptyMessage.style.display =
+        filteredBookings.length === 0 ? "block" : "none";
+
+    filteredBookings.forEach(item => {
+
+        const row = document.createElement("tr");
+
+        const status = item.status || "Pending";
+
+        row.appendChild(createCell(item.name));
+        row.appendChild(createCell(item.email));
+        row.appendChild(createCell(item.phone));
+        row.appendChild(createCell(item.service));
+        row.appendChild(createCell(item.package));
+        row.appendChild(createCell(item.date));
+        row.appendChild(createCell(formatMoney(item.total)));
+
+        // PAID AMOUNT INPUT
+        const paidCell = document.createElement("td");
+        const paidInput = document.createElement("input");
+
+        paidInput.type = "number";
+        paidInput.min = "0";
+        paidInput.max = Number(item.total) || 0;
+        paidInput.value = Number(item.paid) || 0;
+
+        paidCell.appendChild(paidInput);
+        row.appendChild(paidCell);
+
+        // REMAINING AMOUNT
+        const remainingCell = createCell(
+            formatMoney(item.remaining)
+        );
+
+        row.appendChild(remainingCell);
+
+        // STATUS SELECT
+        const statusCell = document.createElement("td");
+        const statusSelect = document.createElement("select");
+
+        ["Pending", "Confirmed", "Cancelled"].forEach(value => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = value;
+            statusSelect.appendChild(option);
+        });
+
+        statusSelect.value = status;
+
+        statusCell.appendChild(statusSelect);
+        row.appendChild(statusCell);
+
+        // ACTIONS
+        const actionsCell = document.createElement("td");
+
+        const updateButton = document.createElement("button");
+        updateButton.className = "small-btn";
+        updateButton.textContent = "Save";
+
+        updateButton.addEventListener("click", () => {
+
+            const newPaid = Number(paidInput.value);
+            const total = Number(item.total) || 0;
+
+            if (!Number.isFinite(newPaid) ||
+                newPaid < 0 ||
+                newPaid > total) {
+
+                alert("Please enter a valid payment amount.");
+                return;
+            }
+
+            const allBookings = getBookings();
+
+            const index = allBookings.findIndex(booking =>
+                booking.id === item.id
+            );
+
+            if (index === -1) {
+                alert("This booking could not be found.");
+                return;
+            }
+
+            allBookings[index].paid = newPaid;
+            allBookings[index].remaining = total - newPaid;
+            allBookings[index].status = statusSelect.value;
+
+            saveBookings(allBookings);
+            displayBookings();
+
+            alert("Booking updated successfully!");
+        });
+
+        // DELETE BUTTON
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "small-btn delete-btn";
+        deleteButton.textContent = "Delete";
+
+        deleteButton.addEventListener("click", () => {
+
+            const confirmDelete = confirm(
+                "Are you sure you want to delete this booking?"
+            );
+
+            if (!confirmDelete) return;
+
+            const allBookings = getBookings();
+
+            const updatedBookings = allBookings.filter(booking =>
+                booking.id !== item.id
+            );
+
+            saveBookings(updatedBookings);
+            displayBookings();
+        });
+
+        actionsCell.appendChild(updateButton);
+        actionsCell.appendChild(deleteButton);
+
+        row.appendChild(actionsCell);
+
+        table.appendChild(row);
+    });
+}
+
+// SEARCH
+document.getElementById("searchInput")
+    .addEventListener("input", displayBookings);
+
+// FILTER
+document.getElementById("statusFilter")
+    .addEventListener("change", displayBookings);
+
+// UPDATE WHEN BOOKINGS CHANGE IN ANOTHER TAB
+window.addEventListener("storage", event => {
+    if (event.key === "hdBookings") {
+        displayBookings();
+    }
+});
+
+// START DASHBOARD
+displayBookings();
+
+</script>
+
+</body>
+</html>
