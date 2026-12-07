@@ -43,36 +43,88 @@ header a {
     border-radius: 25px;
 }
 
-header a:hover {
-    background: #bd8589;
-    color: white;
-}
-
 .container {
     max-width: 1450px;
     margin: auto;
     padding: 40px 5%;
 }
 
-.welcome {
-    margin-bottom: 30px;
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px #80545410;
+    margin-bottom: 25px;
 }
 
-.welcome h1 {
+h1, h2 {
     color: #a96f75;
-    font-size: 34px;
-    margin-bottom: 10px;
 }
 
-.welcome p {
+.login-box {
+    max-width: 450px;
+    margin: 65px auto;
+    text-align: center;
+}
+
+.login-box h1 {
+    margin-bottom: 12px;
+}
+
+.login-box p {
     color: #927d7d;
+    margin-bottom: 20px;
+}
+
+input, select {
+    padding: 12px;
+    border: 1px solid #e7cece;
+    border-radius: 8px;
+    background: #fffdfc;
+    color: #654e4e;
+    font-size: 14px;
+    width: 100%;
+    margin: 8px 0;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 17px;
+    background: #bd8589;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 4px;
+}
+
+button:hover {
+    background: #98666a;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.login-box button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.logout {
+    background: #684f50;
+}
+
+.delete-btn {
+    background: #b94f58;
 }
 
 .stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
     gap: 20px;
-    margin-bottom: 35px;
+    margin: 30px 0;
 }
 
 .stat-card {
@@ -89,8 +141,7 @@ header a:hover {
 }
 
 .stat-card h2 {
-    color: #a96f75;
-    font-size: 27px;
+    font-size: 25px;
 }
 
 .toolbar {
@@ -100,19 +151,7 @@ header a:hover {
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
-    align-items: center;
     margin-bottom: 22px;
-    box-shadow: 0 4px 18px #80545410;
-}
-
-.toolbar input,
-.toolbar select {
-    padding: 12px;
-    border: 1px solid #e7cece;
-    border-radius: 8px;
-    background: #fffdfc;
-    color: #654e4e;
-    font-size: 14px;
 }
 
 .toolbar input {
@@ -121,13 +160,7 @@ header a:hover {
 }
 
 .toolbar select {
-    min-width: 170px;
-}
-
-.section-heading {
-    margin-bottom: 18px;
-    color: #a96f75;
-    font-size: 24px;
+    width: 190px;
 }
 
 .table-wrapper {
@@ -135,7 +168,6 @@ header a:hover {
     border-radius: 15px;
     padding: 20px;
     overflow-x: auto;
-    box-shadow: 0 4px 18px #80545410;
 }
 
 table {
@@ -149,27 +181,12 @@ th {
     color: #94666a;
     padding: 15px 12px;
     text-align: left;
-    white-space: nowrap;
 }
 
 td {
-    padding: 14px 12px;
+    padding: 13px 10px;
     border-bottom: 1px solid #f1e5e5;
     font-size: 14px;
-    vertical-align: middle;
-}
-
-tr:hover td {
-    background: #fffafa;
-}
-
-td input,
-td select {
-    padding: 8px;
-    border: 1px solid #e5cccc;
-    border-radius: 6px;
-    color: #654e4e;
-    background: white;
 }
 
 td input {
@@ -177,59 +194,32 @@ td input {
 }
 
 td select {
-    min-width: 115px;
-}
-
-.status {
-    padding: 7px 10px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
-    display: inline-block;
-}
-
-.pending {
-    background: #fff0cf;
-    color: #9a701f;
-}
-
-.confirmed {
-    background: #e4f5e8;
-    color: #347d48;
-}
-
-.cancelled {
-    background: #fde5e5;
-    color: #a54242;
-}
-
-.small-btn {
-    border: none;
-    border-radius: 7px;
-    padding: 8px 11px;
-    background: #bd8589;
-    color: white;
-    cursor: pointer;
-    margin: 3px;
-}
-
-.small-btn:hover {
-    background: #98666a;
-}
-
-.delete-btn {
-    background: #b94f58;
-}
-
-.delete-btn:hover {
-    background: #923640;
+    min-width: 110px;
 }
 
 .empty {
     text-align: center;
-    padding: 45px;
+    padding: 35px;
     color: #a98b8b;
-    font-size: 17px;
+}
+
+.message {
+    margin: 12px 0;
+    color: #a96f75;
+    font-size: 14px;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.hidden {
+    display: none !important;
 }
 
 footer {
@@ -250,7 +240,11 @@ footer {
     }
 
     .welcome h1 {
-        font-size: 27px;
+        font-size: 25px;
+    }
+
+    .card {
+        padding: 20px;
     }
 }
 </style>
@@ -265,86 +259,149 @@ footer {
 
 <main class="container">
 
-    <div class="welcome">
-        <h1>Welcome to Admin Dashboard ♡</h1>
-        <p>Manage your clients, bookings and payments in one place.</p>
-    </div>
+    <!-- LOGIN -->
 
-    <!-- STATISTICS -->
-    <div class="stats">
+    <section id="loginSection" class="card login-box">
 
-        <div class="stat-card">
-            <p>Total Bookings</p>
-            <h2 id="totalBookings">0</h2>
+        <h1>Welcome Back ♡</h1>
+
+        <p>Sign in to manage your studio bookings.</p>
+
+        <form id="loginForm">
+
+            <input
+                type="email"
+                id="adminEmail"
+                placeholder="Admin Email"
+                required
+            >
+
+            <input
+                type="password"
+                id="adminPassword"
+                placeholder="Password"
+                required
+            >
+
+            <button type="submit" id="loginButton">
+                Login
+            </button>
+
+        </form>
+
+        <p id="loginMessage" class="message"></p>
+
+    </section>
+
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboard" class="hidden">
+
+        <div class="welcome">
+
+            <h1>Welcome to Admin Dashboard ♡</h1>
+
+            <p>Manage your clients, bookings and payments in one place.</p>
+
+            <button class="logout" id="logoutButton">
+                Logout
+            </button>
+
         </div>
 
-        <div class="stat-card">
-            <p>Total Revenue</p>
-            <h2 id="totalRevenue">0 DA</h2>
+
+        <!-- STATISTICS -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <p>Total Bookings</p>
+                <h2 id="totalBookings">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Revenue</p>
+                <h2 id="totalRevenue">0 DA</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Amount Collected</p>
+                <h2 id="totalPaid">0 DA</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Remaining Payments</p>
+                <h2 id="totalRemaining">0 DA</h2>
+            </div>
+
         </div>
 
-        <div class="stat-card">
-            <p>Amount Collected</p>
-            <h2 id="totalPaid">0 DA</h2>
+
+        <!-- SEARCH AND FILTER -->
+
+        <div class="toolbar">
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search by customer name, phone or email..."
+            >
+
+            <select id="statusFilter">
+                <option value="All">All Bookings</option>
+                <option value="Pending">Pending</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+            </select>
+
         </div>
 
-        <div class="stat-card">
-            <p>Remaining Payments</p>
-            <h2 id="totalRemaining">0 DA</h2>
+
+        <h2 style="margin-bottom:18px;">
+            Customer Bookings ♡
+        </h2>
+
+        <p id="dashboardMessage" class="message"></p>
+
+
+        <!-- BOOKINGS TABLE -->
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Service</th>
+                        <th>Package</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Paid</th>
+                        <th>Remaining</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bookingsTable"></tbody>
+
+            </table>
+
+            <div class="empty hidden" id="emptyMessage">
+                No bookings found yet ♡
+            </div>
+
         </div>
 
-    </div>
-
-    <!-- SEARCH AND FILTER -->
-    <div class="toolbar">
-
-        <input
-            type="search"
-            id="searchInput"
-            placeholder="Search by customer name or phone..."
-        >
-
-        <select id="statusFilter">
-            <option value="All">All Bookings</option>
-            <option value="Pending">Pending</option>
-            <option value="Confirmed">Confirmed</option>
-            <option value="Cancelled">Cancelled</option>
-        </select>
-
-    </div>
-
-    <h2 class="section-heading">Customer Bookings</h2>
-
-    <!-- BOOKINGS TABLE -->
-    <div class="table-wrapper">
-
-        <table>
-            <thead>
-                <tr>
-                    <th>Customer</th>
-                    <th>Email</th>
-                    <th>Phone</th>
-                    <th>Service</th>
-                    <th>Package</th>
-                    <th>Date</th>
-                    <th>Total</th>
-                    <th>Paid</th>
-                    <th>Remaining</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-
-            <tbody id="bookingsTable"></tbody>
-        </table>
-
-        <div class="empty" id="emptyMessage">
-            No bookings found yet.
-        </div>
-
-    </div>
+    </section>
 
 </main>
+
 
 <footer>
     <h3>HD Studio Admin</h3>
@@ -352,47 +409,249 @@ footer {
     <p>© 2026 HD Studio</p>
 </footer>
 
-<script>
 
-// READ BOOKINGS FROM LOCAL STORAGE
-function getBookings() {
-    return JSON.parse(localStorage.getItem("hdBookings")) || [];
-}
+<script type="module">
 
-// SAVE BOOKINGS
-function saveBookings(bookings) {
-    localStorage.setItem("hdBookings", JSON.stringify(bookings));
-}
+// FIREBASE IMPORTS
 
-// FORMAT PRICES
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    onValue,
+    update,
+    remove
+} from
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    onAuthStateChanged,
+    signOut
+} from
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+
+// FIREBASE CONFIGURATION
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDTyrcojI2m-MW99-zNNtz8Xl3qtHNCHlg",
+    authDomain: "hd-studio1.firebaseapp.com",
+    databaseURL: "https://hd-studio1-default-rtdb.firebaseio.com",
+    projectId: "hd-studio1",
+    storageBucket: "hd-studio1.firebasestorage.app",
+    messagingSenderId: "810463756560",
+    appId: "1:463756560:web:b992e5f40e1c71867f6595",
+    measurementId: "G-3JG8YM442W"
+};
+
+
+// ADMIN UID
+
+const ADMIN_UID = "C5jKrGodxFPpZEpnBMax75iMBM02";
+
+
+// INITIALIZE
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const auth = getAuth(app);
+
+
+// HTML ELEMENTS
+
+const loginSection = document.getElementById("loginSection");
+const dashboard = document.getElementById("dashboard");
+
+const loginForm = document.getElementById("loginForm");
+const loginButton = document.getElementById("loginButton");
+const loginMessage = document.getElementById("loginMessage");
+
+const logoutButton = document.getElementById("logoutButton");
+
+const bookingsTable = document.getElementById("bookingsTable");
+const searchInput = document.getElementById("searchInput");
+const statusFilter = document.getElementById("statusFilter");
+
+const emptyMessage = document.getElementById("emptyMessage");
+const dashboardMessage = document.getElementById("dashboardMessage");
+
+let allBookings = [];
+let unsubscribeBookings = null;
+
+
+// FORMAT MONEY
+
 function formatMoney(amount) {
     return (Number(amount) || 0).toLocaleString("en-US") + " DA";
 }
 
-// CREATE TABLE CELL
-function createCell(text) {
-    const cell = document.createElement("td");
-    cell.textContent = text ?? "";
-    return cell;
+
+// LOGIN
+
+loginForm.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const email = document.getElementById("adminEmail").value.trim();
+
+    const password = document.getElementById("adminPassword").value;
+
+    loginButton.disabled = true;
+    loginButton.textContent = "Signing in...";
+
+    loginMessage.textContent = "";
+
+    try {
+
+        await signInWithEmailAndPassword(auth, email, password);
+
+    } catch (error) {
+
+        console.error("Login error:", error);
+
+        loginMessage.textContent =
+            "Login failed. Check your email and password.";
+
+    } finally {
+
+        loginButton.disabled = false;
+        loginButton.textContent = "Login";
+
+    }
+
+});
+
+
+// CHECK AUTHENTICATION
+
+onAuthStateChanged(auth, (user) => {
+
+    if (user && user.uid === ADMIN_UID) {
+
+        loginSection.classList.add("hidden");
+        dashboard.classList.remove("hidden");
+
+        loadBookings();
+
+    } else {
+
+        stopListening();
+
+        dashboard.classList.add("hidden");
+        loginSection.classList.remove("hidden");
+
+        if (user) {
+
+            loginMessage.textContent =
+                "You are not authorized to access this dashboard.";
+
+            signOut(auth);
+
+        }
+
+    }
+
+});
+
+
+// STOP DATABASE LISTENER
+
+function stopListening() {
+
+    if (unsubscribeBookings) {
+
+        unsubscribeBookings();
+
+        unsubscribeBookings = null;
+
+    }
+
 }
 
-// UPDATE DASHBOARD STATISTICS
-function updateStatistics(bookings) {
 
-    const total = bookings.reduce((sum, item) => {
-        return sum + (Number(item.total) || 0);
-    }, 0);
+// LOGOUT
 
-    const paid = bookings.reduce((sum, item) => {
-        return sum + (Number(item.paid) || 0);
-    }, 0);
+logoutButton.addEventListener("click", async () => {
 
-    const remaining = bookings.reduce((sum, item) => {
-        return sum + (Number(item.remaining) || 0);
-    }, 0);
+    stopListening();
+
+    await signOut(auth);
+
+    allBookings = [];
+
+});
+
+
+// LOAD BOOKINGS FROM FIREBASE
+
+function loadBookings() {
+
+    stopListening();
+
+    dashboardMessage.textContent = "Loading bookings...";
+
+    const bookingsRef = ref(db, "bookings");
+
+    unsubscribeBookings = onValue(bookingsRef, (snapshot) => {
+
+        allBookings = [];
+
+        if (snapshot.exists()) {
+
+            snapshot.forEach((childSnapshot) => {
+
+                allBookings.push({
+
+                    key: childSnapshot.key,
+
+                    ...childSnapshot.val()
+
+                });
+
+            });
+
+        }
+
+        dashboardMessage.textContent = "";
+
+        updateStatistics();
+
+        displayBookings();
+
+    }, (error) => {
+
+        console.error("Firebase error:", error);
+
+        dashboardMessage.textContent =
+            "Could not load bookings. Check database permissions.";
+
+    });
+
+}
+
+
+// UPDATE STATISTICS
+
+function updateStatistics() {
+
+    const total = allBookings.reduce(
+        (sum, item) => sum + Number(item.total || 0), 0
+    );
+
+    const paid = allBookings.reduce(
+        (sum, item) => sum + Number(item.paid || 0), 0
+    );
+
+    const remaining = allBookings.reduce(
+        (sum, item) => sum + Number(item.remaining || 0), 0
+    );
 
     document.getElementById("totalBookings").textContent =
-        bookings.length;
+        allBookings.length;
 
     document.getElementById("totalRevenue").textContent =
         formatMoney(total);
@@ -402,185 +661,248 @@ function updateStatistics(bookings) {
 
     document.getElementById("totalRemaining").textContent =
         formatMoney(remaining);
+
 }
 
-// DISPLAY ALL BOOKINGS
+
+// DISPLAY BOOKINGS
+
 function displayBookings() {
 
-    const bookings = getBookings();
+    const search = searchInput.value.toLowerCase().trim();
 
-    updateStatistics(bookings);
+    const selectedStatus = statusFilter.value;
 
-    const search = document.getElementById("searchInput")
-        .value.trim().toLowerCase();
+    const filtered = allBookings.filter((booking) => {
 
-    const selectedStatus =
-        document.getElementById("statusFilter").value;
+        const name = String(booking.name || "").toLowerCase();
 
-    const filteredBookings = bookings.filter(item => {
+        const phone = String(booking.phone || "").toLowerCase();
 
-        const name = String(item.name || "").toLowerCase();
-        const phone = String(item.phone || "").toLowerCase();
+        const email = String(booking.email || "").toLowerCase();
 
         const matchesSearch =
-            name.includes(search) || phone.includes(search);
-
-        const status = item.status || "Pending";
+            name.includes(search) ||
+            phone.includes(search) ||
+            email.includes(search);
 
         const matchesStatus =
             selectedStatus === "All" ||
-            status === selectedStatus;
+            booking.status === selectedStatus;
 
         return matchesSearch && matchesStatus;
+
     });
 
-    const table = document.getElementById("bookingsTable");
-    const emptyMessage = document.getElementById("emptyMessage");
 
-    table.innerHTML = "";
+    bookingsTable.innerHTML = "";
 
-    emptyMessage.style.display =
-        filteredBookings.length === 0 ? "block" : "none";
+    emptyMessage.classList.toggle("hidden", filtered.length !== 0);
 
-    filteredBookings.forEach(item => {
+
+    filtered.forEach((booking) => {
 
         const row = document.createElement("tr");
 
-        const status = item.status || "Pending";
 
-        row.appendChild(createCell(item.name));
-        row.appendChild(createCell(item.email));
-        row.appendChild(createCell(item.phone));
-        row.appendChild(createCell(item.service));
-        row.appendChild(createCell(item.package));
-        row.appendChild(createCell(item.date));
-        row.appendChild(createCell(formatMoney(item.total)));
+        function cell(value) {
 
-        // PAID AMOUNT INPUT
+            const td = document.createElement("td");
+
+            td.textContent = value ?? "";
+
+            return td;
+
+        }
+
+
+        row.appendChild(cell(booking.name));
+
+        row.appendChild(cell(booking.email));
+
+        row.appendChild(cell(booking.phone));
+
+        row.appendChild(cell(booking.service));
+
+        row.appendChild(cell(booking.package));
+
+        row.appendChild(cell(booking.date));
+
+        row.appendChild(cell(formatMoney(booking.total)));
+
+
+        // PAID INPUT
+
         const paidCell = document.createElement("td");
+
         const paidInput = document.createElement("input");
 
         paidInput.type = "number";
+
         paidInput.min = "0";
-        paidInput.max = Number(item.total) || 0;
-        paidInput.value = Number(item.paid) || 0;
+
+        paidInput.max = String(Number(booking.total || 0));
+
+        paidInput.value = Number(booking.paid || 0);
 
         paidCell.appendChild(paidInput);
+
         row.appendChild(paidCell);
 
-        // REMAINING AMOUNT
-        const remainingCell = createCell(
-            formatMoney(item.remaining)
-        );
+
+        // REMAINING
+
+        const remainingCell = cell(formatMoney(booking.remaining));
 
         row.appendChild(remainingCell);
 
-        // STATUS SELECT
+
+        // STATUS
+
         const statusCell = document.createElement("td");
+
         const statusSelect = document.createElement("select");
 
-        ["Pending", "Confirmed", "Cancelled"].forEach(value => {
+        ["Pending", "Confirmed", "Completed", "Cancelled"].forEach((status) => {
+
             const option = document.createElement("option");
-            option.value = value;
-            option.textContent = value;
+
+            option.value = status;
+
+            option.textContent = status;
+
             statusSelect.appendChild(option);
+
         });
 
-        statusSelect.value = status;
+        statusSelect.value = booking.status || "Pending";
 
         statusCell.appendChild(statusSelect);
+
         row.appendChild(statusCell);
 
+
         // ACTIONS
+
         const actionsCell = document.createElement("td");
 
-        const updateButton = document.createElement("button");
-        updateButton.className = "small-btn";
-        updateButton.textContent = "Save";
 
-        updateButton.addEventListener("click", () => {
+        // SAVE BUTTON
+
+        const saveButton = document.createElement("button");
+
+        saveButton.textContent = "Save";
+
+        saveButton.addEventListener("click", async () => {
 
             const newPaid = Number(paidInput.value);
-            const total = Number(item.total) || 0;
 
-            if (!Number.isFinite(newPaid) ||
+            const total = Number(booking.total || 0);
+
+            if (
+                !Number.isFinite(newPaid) ||
                 newPaid < 0 ||
-                newPaid > total) {
+                newPaid > total
+            ) {
 
-                alert("Please enter a valid payment amount.");
+                alert("Enter a valid payment amount.");
+
                 return;
+
             }
 
-            const allBookings = getBookings();
+            saveButton.disabled = true;
 
-            const index = allBookings.findIndex(booking =>
-                booking.id === item.id
-            );
+            saveButton.textContent = "Saving...";
 
-            if (index === -1) {
-                alert("This booking could not be found.");
-                return;
+            try {
+
+                await update(ref(db, "bookings/" + booking.key), {
+
+                    paid: newPaid,
+
+                    remaining: total - newPaid,
+
+                    status: statusSelect.value
+
+                });
+
+                alert("Booking updated successfully ♡");
+
+            } catch (error) {
+
+                console.error("Update error:", error);
+
+                alert("Could not update booking. Check permissions.");
+
+            } finally {
+
+                saveButton.disabled = false;
+
+                saveButton.textContent = "Save";
+
             }
 
-            allBookings[index].paid = newPaid;
-            allBookings[index].remaining = total - newPaid;
-            allBookings[index].status = statusSelect.value;
-
-            saveBookings(allBookings);
-            displayBookings();
-
-            alert("Booking updated successfully!");
         });
 
+
         // DELETE BUTTON
+
         const deleteButton = document.createElement("button");
-        deleteButton.className = "small-btn delete-btn";
+
         deleteButton.textContent = "Delete";
 
-        deleteButton.addEventListener("click", () => {
+        deleteButton.className = "delete-btn";
 
-            const confirmDelete = confirm(
+        deleteButton.addEventListener("click", async () => {
+
+            const confirmed = confirm(
                 "Are you sure you want to delete this booking?"
             );
 
-            if (!confirmDelete) return;
+            if (!confirmed) return;
 
-            const allBookings = getBookings();
+            deleteButton.disabled = true;
 
-            const updatedBookings = allBookings.filter(booking =>
-                booking.id !== item.id
-            );
+            try {
 
-            saveBookings(updatedBookings);
-            displayBookings();
+                await remove(ref(db, "bookings/" + booking.key));
+
+                alert("Booking deleted successfully.");
+
+            } catch (error) {
+
+                console.error("Delete error:", error);
+
+                alert("Could not delete booking.");
+
+            } finally {
+
+                deleteButton.disabled = false;
+
+            }
+
         });
 
-        actionsCell.appendChild(updateButton);
+
+        actionsCell.appendChild(saveButton);
+
         actionsCell.appendChild(deleteButton);
 
         row.appendChild(actionsCell);
 
-        table.appendChild(row);
+        bookingsTable.appendChild(row);
+
     });
+
 }
 
-// SEARCH
-document.getElementById("searchInput")
-    .addEventListener("input", displayBookings);
 
-// FILTER
-document.getElementById("statusFilter")
-    .addEventListener("change", displayBookings);
+// SEARCH AND FILTER
 
-// UPDATE WHEN BOOKINGS CHANGE IN ANOTHER TAB
-window.addEventListener("storage", event => {
-    if (event.key === "hdBookings") {
-        displayBookings();
-    }
-});
+searchInput.addEventListener("input", displayBookings);
 
-// START DASHBOARD
-displayBookings();
+statusFilter.addEventListener("change", displayBookings);
 
 </script>
 
