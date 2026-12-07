@@ -92,6 +92,11 @@ nav a:hover {
     transform: translateY(-2px);
 }
 
+.btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
 section {
     padding: 75px 8%;
 }
@@ -291,7 +296,6 @@ footer {
     </nav>
 </header>
 
-<!-- HOME -->
 <section class="hero" id="home">
     <div>
         <h1>Welcome to HD Studio</h1>
@@ -303,17 +307,14 @@ footer {
     </div>
 </section>
 
-<!-- SERVICES: كل خدمة عندها بطاقة واحدة وصورة خاصة -->
 <section id="services">
     <div class="section-title">
         <h2>Our Services</h2>
         <p>Every special moment deserves to be remembered.</p>
     </div>
-
     <div class="services-grid" id="servicesContainer"></div>
 </section>
 
-<!-- PACKAGES -->
 <section class="packages" id="packages">
     <div class="section-title">
         <h2>Our Packages</h2>
@@ -321,7 +322,6 @@ footer {
     </div>
 
     <div class="packages-grid">
-
         <div class="package-card">
             <h3>Wedding</h3>
             <p>Basic</p>
@@ -357,11 +357,9 @@ footer {
             <p>Premium</p>
             <div class="price">6,000 - 12,000 DA</div>
         </div>
-
     </div>
 </section>
 
-<!-- BOOKING -->
 <section id="booking">
     <div class="section-title">
         <h2>Book Your Session</h2>
@@ -370,7 +368,6 @@ footer {
 
     <div class="booking-box">
         <form id="bookingForm">
-
             <div class="form-grid">
 
                 <div class="form-group">
@@ -411,7 +408,6 @@ footer {
                     <label for="date">Booking Date</label>
                     <input id="date" type="date" required>
                 </div>
-
             </div>
 
             <div class="amount-box">
@@ -432,7 +428,6 @@ footer {
             <div id="successMessage">
                 Your booking has been saved successfully! Thank you for choosing HD Studio.
             </div>
-
         </form>
     </div>
 </section>
@@ -443,9 +438,33 @@ footer {
     <p>© 2026 HD Studio. All rights reserved.</p>
 </footer>
 
-<script>
+<script type="module">
 
-// SERVICES: كل خدمة موجودة مرة واحدة فقط هنا
+// FIREBASE
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    push
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDTyrcojI2m-MW99-zNNtz8Xl3qtHNCHlg",
+    authDomain: "hd-studio1.firebaseapp.com",
+    databaseURL: "https://hd-studio1-default-rtdb.firebaseio.com",
+    projectId: "hd-studio1",
+    storageBucket: "hd-studio1.firebasestorage.app",
+    messagingSenderId: "810463756560",
+    appId: "1:810463756560:web:b992e5f40e1c71867f6595",
+    measurementId: "G-3JG8YM442W"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+
+// SERVICES
 const services = [
     {
         name: "Wedding",
@@ -474,7 +493,6 @@ const services = [
     }
 ];
 
-// Create each service card once
 const servicesContainer = document.getElementById("servicesContainer");
 
 services.forEach(service => {
@@ -504,6 +522,7 @@ services.forEach(service => {
     card.append(img, info);
     servicesContainer.appendChild(card);
 });
+
 
 // PACKAGES AND PRICES
 const packageOptions = {
@@ -537,6 +556,7 @@ const dateInput = document.getElementById("date");
 
 let totalPrice = 0;
 
+
 function chooseService(service) {
     serviceSelect.value = service;
     updatePackages();
@@ -545,6 +565,7 @@ function chooseService(service) {
         behavior: "smooth"
     });
 }
+
 
 function updatePackages() {
     const service = serviceSelect.value;
@@ -567,6 +588,7 @@ function updatePackages() {
     updateAmounts();
 }
 
+
 function updateAmounts() {
     totalPrice = Number(packageSelect.value) || 0;
 
@@ -587,14 +609,18 @@ serviceSelect.addEventListener("change", updatePackages);
 packageSelect.addEventListener("change", updateAmounts);
 paidInput.addEventListener("input", updateAmounts);
 
-// Minimum booking date = today
+
+// MINIMUM BOOKING DATE
 const today = new Date();
+
 dateInput.min = new Date(
     today.getTime() - today.getTimezoneOffset() * 60000
 ).toISOString().split("T")[0];
 
-// SAVE BOOKING
-document.getElementById("bookingForm").addEventListener("submit", function(event) {
+
+// SAVE BOOKING TO FIREBASE
+document.getElementById("bookingForm").addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
     const paid = Number(paidInput.value);
@@ -626,20 +652,30 @@ document.getElementById("bookingForm").addEventListener("submit", function(event
         status: "Pending"
     };
 
-    const bookings =
-        JSON.parse(localStorage.getItem("hdBookings")) || [];
+    const submitButton = this.querySelector('button[type="submit"]');
 
-    bookings.push(booking);
-    localStorage.setItem("hdBookings", JSON.stringify(bookings));
+    submitButton.disabled = true;
+    submitButton.textContent = "Saving...";
 
-    document.getElementById("successMessage").style.display = "block";
+    try {
+        await push(ref(db, "bookings"), booking);
 
-    this.reset();
+        document.getElementById("successMessage").style.display = "block";
 
-    packageSelect.innerHTML =
-        '<option value="">Choose a service first</option>';
+        this.reset();
 
-    updateAmounts();
+        packageSelect.innerHTML =
+            '<option value="">Choose a service first</option>';
+
+        updateAmounts();
+
+    } catch (error) {
+        console.error("Firebase booking error:", error);
+        alert("Booking could not be saved. Please try again.");
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Confirm Booking";
+    }
 });
 
 </script>
